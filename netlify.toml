@@ -1,0 +1,22 @@
+# Netlify configuration.
+# Settings in this file take precedence over the ones in the Netlify dashboard.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The backend function lives here: netlify/functions/chat.mts  ->  POST /api/chat
+# (the route and its rate limit are declared inside that file).
+[functions]
+  directory = "netlify/functions"
+
+# Netlify's Next.js adapter. Because it is not pinned in package.json, Netlify
+# installs the latest version on every build.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# The Groq API key is NOT set here. Add it in the Netlify dashboard:
+#   Project configuration -> Environment variables -> GROQ_API_KEY
